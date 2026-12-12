@@ -1,0 +1,10 @@
+{
+  "name": "amer-karim-remainder-and-factor-theorem",
+  "version": "1.0.0",
+  "description": "The remainder and factor theorems: p(k) as the remainder of dividing by (x - k), the quotient from synthetic division, and whether (x - k) is a factor - an Arabic maths study tool by Amer Karim",
+  "main": "lib.js",
+  "scripts": { "test": "node --test" },
+  "keywords": ["maths", "polynomials", "remainder theorem", "factor theorem", "arabic", "thanawiya"],
+  "author": "Amer Karim",
+  "license": "MIT"
+}
