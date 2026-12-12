@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عامر كريم · نظرية الباقي والعامل</title>
+<meta name="description" content="باقي القسمة على (x − k) هو p(k)، وخارج القسمة من القسمة التركيبية، وهل (x − k) عامل من عوامل كثيرة الحدود.">
+<meta name="author" content="Amer Karim">
+<style>
+  :root { --ink:#4b3d57; --dim:#8d7f99; --pink:#c2648f; --lilac:#9b7ad0; --line:rgba(196,160,205,.32); --glass:rgba(255,255,255,.62); }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; color:var(--ink); line-height:1.75;
+    font-family:"Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif;
+    background:
+      radial-gradient(760px 520px at 88% -8%, #fbe0ee 0%, rgba(251,224,238,0) 62%),
+      radial-gradient(680px 520px at 6% 12%, #e6dcfb 0%, rgba(230,220,251,0) 60%),
+      radial-gradient(900px 700px at 50% 108%, #e3f0fd 0%, rgba(227,240,253,0) 65%),
+      linear-gradient(180deg, #fffafd 0%, #f8f3fe 52%, #f4f8ff 100%);
+    background-attachment:fixed;
+  }
+  header { max-width:840px; margin:0 auto; padding:44px 20px 6px; text-align:center; }
+  h1 { margin:0 0 8px; font-size:26px; font-weight:600; }
+  h1 span { color:var(--pink); }
+  .sub { margin:0 auto; max-width:650px; color:var(--dim); font-size:14.5px; }
+  main { max-width:840px; margin:0 auto; padding:8px 20px 40px; }
+  .card {
+    background:var(--glass); border:1px solid rgba(255,255,255,.9); border-radius:22px;
+    padding:20px 22px; margin:18px 0; box-shadow:0 12px 34px rgba(150,116,176,.13);
+    backdrop-filter:blur(14px) saturate(1.15); -webkit-backdrop-filter:blur(14px) saturate(1.15);
+  }
+  .card h2 { margin:0 0 2px; font-size:18px; font-weight:600; }
+  .card p.hint { margin:0 0 14px; color:var(--dim); font-size:13.5px; }
+  input[type=number] {
+    font-family:inherit; font-size:15px; color:var(--ink); background:rgba(255,255,255,.85);
+    border:1px solid var(--line); border-radius:14px; padding:9px 12px; width:85px;
+  }
+  input[type=number]:focus { outline:2px solid rgba(194,100,143,.35); outline-offset:1px; }
+  .row { display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; }
+  .field { display:flex; align-items:center; gap:7px; }
+  .ltr { direction:ltr; unicode-bidi:isolate; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .out { display:grid; gap:10px; grid-template-columns:1fr; margin-top:14px; }
+  @media (min-width:640px) { .out { grid-template-columns:1fr 1fr; } }
+  .cell { background:rgba(255,255,255,.72); border:1px solid var(--line); border-radius:14px; padding:10px 14px; }
+  .cell .k { color:var(--dim); font-size:12.5px; }
+  .cell .v { font-size:17px; color:#5d4b6b; direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .cell .v b { color:var(--pink); font-weight:600; }
+  .cell .v.ar { direction:rtl; text-align:right; font-family:inherit; font-size:16px; }
+  .poly { font-size:19px; background:rgba(255,255,255,.8); border:1px solid var(--line); border-radius:16px; padding:14px; margin-top:12px; direction:ltr; text-align:center; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  .msg { min-height:20px; font-size:13.5px; margin-top:10px; }
+  .msg.bad { color:#c2517a; }
+  .msg.good { color:#6f8f76; }
+  table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13.5px; }
+  th, td { border-bottom:1px solid rgba(196,160,205,.22); padding:8px 6px; text-align:right; }
+  th { color:var(--dim); font-weight:600; font-size:12.5px; }
+  td.num { direction:ltr; text-align:left; font-family:"Cascadia Mono", Consolas, "Courier New", monospace; }
+  footer { max-width:840px; margin:0 auto; padding:0 20px 44px; color:var(--dim); font-size:12.5px; text-align:center; }
+  @media (max-width:520px) { h1 { font-size:21px; } .card { padding:16px; border-radius:18px; } input[type=number] { width:64px; } .poly { font-size:16px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>عامر كريم <span>· نظرية الباقي</span></h1>
+  <p class="sub">باقي قسمة كثيرة الحدود على <span class="ltr">(x − k)</span> هو <span class="ltr">p(k)</span> بالظبط. ولو الباقي صفر، يبقى <span class="ltr">(x − k)</span> عامل، وخارج القسمة بيكمّل التحليل.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>١. كثيرة الحدود و k</h2>
+    <p class="hint">اكتب المعاملات من أعلى أس لصفر، والقيمة k.</p>
+    <div class="row">
+      <span class="field"><label for="a">a</label><input type="number" id="a" value="1" step="1"></span>
+      <span class="field"><label for="b">b</label><input type="number" id="b" value="-6" step="1"></span>
+      <span class="field"><label for="c">c</label><input type="number" id="c" value="11" step="1"></span>
+      <span class="field"><label for="d">d</label><input type="number" id="d" value="-6" step="1"></span>
+      <span class="field"><label for="k">k</label><input type="number" id="k" value="1" step="1"></span>
+    </div>
+    <div class="poly" id="polyOut">-</div>
+    <div class="out">
+      <div class="cell"><div class="k">الباقي p(k)</div><div class="v" id="remOut">-</div></div>
+      <div class="cell"><div class="k">خارج القسمة</div><div class="v" id="quotOut">-</div></div>
+      <div class="cell"><div class="k">هل (x − k) عامل؟</div><div class="v ar" id="factorOut">-</div></div>
+      <div class="cell"><div class="k">التحليل الكامل لو أمكن</div><div class="v" id="fullOut">-</div></div>
+    </div>
+    <div class="msg" id="note"></div>
+  </section>
+
+  <section class="card">
+    <h2>٢. الباقي عند قيم مختلفة</h2>
+    <p class="hint">نفس كثيرة الحدود على قيم k من −2 لـ 4، عشان تشوف أين الباقي بيبقى صفر.</p>
+    <table>
+      <thead><tr><th>k</th><th>p(k)</th><th>عامل؟</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+    <div class="msg" id="note2"></div>
+  </section>
+</main>
+
+<footer>
+  كل الأرقام من <span class="ltr">lib.js</span>، نفس الملف اللي الاختبارات بتشتغل عليه · مشروع من <b>عامر كريم</b> · <span class="ltr">MIT</span>
+</footer>
+
+<script src="lib.js?v=20261212"></script>
+<script>
+(function () {
+  var a = document.getElementById('a'), b = document.getElementById('b');
+  var c = document.getElementById('c'), d = document.getElementById('d'), k = document.getElementById('k');
+  var polyOut = document.getElementById('polyOut');
+  var remOut = document.getElementById('remOut'), quotOut = document.getElementById('quotOut');
+  var factorOut = document.getElementById('factorOut'), fullOut = document.getElementById('fullOut');
+  var note = document.getElementById('note');
+  var tableBody = document.getElementById('tableBody'), note2 = document.getElementById('note2');
+
+  function fmt(v) {
+    if (Object.is(v, -0)) v = 0;
+    return String(Number(v.toPrecision(6)));
+  }
+
+  function list() { return [Number(a.value), Number(b.value), Number(c.value), Number(d.value)]; }
+
+  function update() {
+    var p = list();
+    try {
+      polyOut.textContent = 'p(x) = ' + RemainderTheorem.format(p);
+      var t = RemainderTheorem.theorem(p, Number(k.value));
+      remOut.innerHTML = '<b>' + fmt(t.remainder) + '</b>';
+      quotOut.textContent = RemainderTheorem.format(t.quotient);
+      factorOut.textContent = t.isFactor ? 'أيوة، الباقي صفر' : 'لأ، الباقي ' + fmt(t.remainder);
+      var q = t.quotient;
+      var disc = q.length === 3 ? q[1] * q[1] - 4 * q[0] * q[2] : -1;
+      if (t.isFactor && q.length === 3 && disc >= 0) {
+        var r1 = (-q[1] + Math.sqrt(disc)) / (2 * q[0]);
+        var r2 = (-q[1] - Math.sqrt(disc)) / (2 * q[0]);
+        fullOut.textContent = 'p(x) = (x − ' + fmt(Number(k.value)) + ')(x − ' + fmt(r1) + ')(x − ' + fmt(r2) + ')';
+      } else if (t.isFactor) {
+        fullOut.textContent = 'p(x) = (x − ' + fmt(Number(k.value)) + ')(' + RemainderTheorem.format(q) + ')';
+      } else {
+        fullOut.textContent = '—';
+      }
+      note.textContent = 'الباقي ' + fmt(t.remainder) + ' وخارج القسمة ' + RemainderTheorem.format(q) + '، والباقي ده هو نفسه p(' + fmt(Number(k.value)) + ').';
+      note.className = 'msg good';
+    } catch (err) {
+      polyOut.textContent = '-';
+      remOut.textContent = quotOut.textContent = factorOut.textContent = fullOut.textContent = '-';
+      note.textContent = err.message;
+      note.className = 'msg bad';
+      tableBody.textContent = '';
+      return;
+    }
+    fillTable();
+  }
+
+  function fillTable() {
+    tableBody.textContent = '';
+    var p = list();
+    var roots = 0;
+    for (var value = -2; value <= 4; value += 1) {
+      var t;
+      try {
+        t = RemainderTheorem.theorem(p, value);
+      } catch (err) {
+        return;
+      }
+      if (t.isFactor) roots += 1;
+      var tr = document.createElement('tr');
+      var c1 = document.createElement('td'); c1.className = 'num'; c1.textContent = String(value);
+      var c2 = document.createElement('td'); c2.className = 'num'; c2.textContent = fmt(t.remainder);
+      var c3 = document.createElement('td'); c3.textContent = t.isFactor ? 'أيوة' : 'لأ';
+      tr.appendChild(c1); tr.appendChild(c2); tr.appendChild(c3);
+      tableBody.appendChild(tr);
+    }
+    note2.textContent = 'فيه ' + roots + ' قيم في المدى ده الباقي عندها صفر، يعني (x − k) عامل عندها.';
+    note2.className = 'msg good';
+  }
+
+  [a, b, c, d, k].forEach(function (el) { el.addEventListener('input', update); });
+  update();
+})();
+</script>
+</body>
+</html>
